@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepShield - Deepfakes Detector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .tagline {
+            color: #666;
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+        .features {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        .features h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+        .features li {
+            padding: 10px 0;
+            color: #555;
+            position: relative;
+            padding-left: 30px;
+        }
+        .features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .alert {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #1976d2;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .tagline {
+                font-size: 1em;
+            }
+            .logo-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+            .btn {
+                padding: 15px 30px;
+                font-size: 1em;
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .features {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <div class="logo-icon">Shield</div>
+            <h1>DeepShield</h1>
+            <p class="tagline">Deepfakes Detector</p>
+        </div>
+        <div class="description">
+            <p>Welcome to <strong>DeepShield</strong>, your powerful companion in the fight against deepfake media. In an era where digital manipulation is becoming increasingly sophisticated, DeepShield provides advanced AI-powered detection to help you verify the authenticity of photos and videos.</p>
+        </div>
+        <div class="features">
+            <h2>Key Features</h2>
+            <ul>
+                <li><strong>Photo Detection:</strong> Analyze images to identify potential deepfake manipulations</li>
+                <li><strong>Video Detection:</strong> Comprehensive video analysis for deepfake detection</li>
+                <li><strong>Detection History:</strong> Save and review your previous scans</li>
+                <li><strong>Detailed Reports:</strong> Generate and share comprehensive detection reports</li>
+                <li><strong>User-Friendly Interface:</strong> Intuitive design for seamless user experience</li>
+                <li><strong>Secure & Private:</strong> Your data is protected with Firebase authentication</li>
+            </ul>
+        </div>
+        <div class="alert">
+            <strong>Note:</strong> Make sure to enable "Install from Unknown Sources" in your Android settings before installing the APK file.
+        </div>
+        <div class="buttons">
+            <button class="btn btn-primary" onclick="downloadAPK()">Download APK</button>
+            <button class="btn btn-secondary" onclick="downloadManual()">Download User Manual</button>
+        </div>
+    </div>
+
+    <script>
+        function downloadAPK() {
+            const apkUrl = 'deepshield.apk';
+           
+            const link = document.createElement('a');
+            link.href = apkUrl;
+            link.download = 'DeepShield.apk';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+           
+            alert('Download started! Please check your downloads folder.');
+        }
+
+        function downloadManual() {
+            generatePDFManual();
+        }
+
+        function generatePDFManual() {
+            const manualContent = `DEEPSHIELD - DEEPFAKES DETECTOR
+USER MANUAL & INSTALLATION GUIDE
+Version 1.0
+================================
+TABLE OF CONTENTS
+================================
+1. Installation Guide
+2. Getting Started
+3. Creating an Account
+4. Using the Application
+5. Photo Detection
+6. Video Detection
+7. Viewing Results
+8. Managing History
+9. Detection Reports
+10. Profile Settings
+11. Troubleshooting
+12. FAQ
+================================
+1. INSTALLATION GUIDE
+================================
+Prerequisites:
+- Android device running Android 6.0 (Marshmallow) or higher
+- Minimum 100MB free storage space
+- Internet connection for account creation and authentication
+Installation Steps:
+Step 1: Download the APK
+- Visit the DeepShield website
+- Click on "Download APK" button
+- Wait for the download to complete
+Step 2: Enable Unknown Sources
+- Open your device Settings
+- Navigate to Security or Privacy settings
+- Enable "Install from Unknown Sources" or "Allow from this source"
+- Note: The exact location may vary depending on your Android version
+Step 3: Install the Application
+- Open your device's Downloads folder or notification panel
+- Tap on the DeepShield.apk file
+- Click "Install" when prompted
+- Wait for the installation to complete
+- Click "Open" to launch the application
+================================
+2. GETTING STARTED
+================================
+First Launch:
+When you first open DeepShield, you'll see a splash screen with the app logo. This will automatically transition to the signup screen after a few seconds.
+================================
+3. CREATING AN ACCOUNT
+================================
+Signup Process:
+Step 1: Enter Your Information
+- Full Name: Enter your complete name
+- Email Address: Provide a valid email address
+- Password: Create a strong password (minimum 6 characters)
+- Confirm Password: Re-enter your password
+Step 2: Submit Registration
+- Tap the "Sign Up" button
+- Wait for account verification
+- You'll be automatically redirected to the login page
+Login Process:
+Step 1: Enter Credentials
+- Email Address: Enter your registered email
+- Password: Enter your password
+Step 2: Sign In
+- Tap the "Login" button
+- You'll be taken to the home screen
+Forgot Password:
+If you forget your password:
+1. Tap "Forgot Password?" on the login screen
+2. Enter your registered email address
+3. Check your email inbox
+4. Click the password reset link in the email
+5. Enter your new password
+6. Confirm the new password
+7. Your password will be updated in the database
+================================
+4. USING THE APPLICATION
+================================
+Home Screen Overview:
+Top App Bar:
+- App name "DeepShield" displayed on the left
+- Profile icon on the right corner
+Detection Modes Section:
+Two main cards are displayed:
+1. Photo Detection
+2. Video Detection
+Bottom Navigation Bar:
+- Home: Returns to the main screen
+- History: View saved scan history
+- Scan: Quick access to detection modes
+- Reports: View detection reports
+================================
+5. PHOTO DETECTION
+================================
+Step-by-Step Process:
+Step 1: Access Photo Detection
+- Tap on the "Photo Detection" card from the home screen
+- You'll be taken to the photo detection page
+Step 2: Select Image
+- Tap on "Browse Files" button
+- Your device gallery will open
+- Select the photo you want to analyze
+- The selected image will be displayed
+Step 3: Analyze
+- Tap the "Analyze Now" button
+- You'll see the analysis processing screen
+- A loading bar will show the progress
+Step 4: View Results
+After analysis completes, you'll see:
+- Detection Result: "Fake" or "Authentic"
+- Confidence Score: Percentage accuracy
+- Visual Representation: Horizontal bar showing real vs fake percentages
+  * Blue: Real percentage
+  * Red: Fake percentage
+Step 5: Actions
+- Download Report: Save as PDF
+- Share Report: Share via WhatsApp, email, etc.
+- Save History: Save to scan history for future reference
+================================
+6. VIDEO DETECTION
+================================
+The video detection process follows the same steps as photo detection:
+Step 1: Access Video Detection
+- Tap on the "Video Detection" card from the home screen
+Step 2: Select Video
+- Tap "Browse Files"
+- Select a video from your gallery
+- Preview will be displayed
+Step 3: Analyze
+- Tap "Analyze Now"
+- Wait for processing (may take longer than photos)
+Step 4: View Results
+- Same result display as photo detection
+- Confidence score and visual representation
+- Available actions: Download, Share, Save History
+================================
+7. VIEWING RESULTS
+================================
+Detection Result Screen displays:
+1. Status Banner
+   - "FAKE DETECTED" in red if deepfake is detected
+   - "AUTHENTIC" in green if media is genuine
+2. Confidence Score
+   - Displayed as a percentage
+   - Higher percentage = more confident result
+3. Visual Breakdown
+   - Horizontal bar chart
+   - Blue section: Probability of being real
+   - Red section: Probability of being fake
+4. Action Buttons
+   - Download Report (PDF)
+   - Share Report
+   - Save to History
+================================
+8. MANAGING HISTORY
+================================
+Accessing Scan History:
+Step 1: Navigate to History
+- Tap the "History" icon in the bottom navigation bar
+Step 2: View Saved Scans
+- All saved detections appear as cards
+- Each card shows:
+  * Thumbnail of the media
+  * Detection result (Fake/Authentic)
+  * Date and time of scan
+  * Confidence score
+Step 3: View Details
+- Tap on any card to view full results
+- See complete analysis information
+Step 4: Delete History Items
+- Long press on a history card
+- Tap the delete icon
+- Confirm deletion when prompted
+================================
+9. DETECTION REPORTS
+================================
+Daily Reports:
+Step 1: Access Reports
+- Tap the "Reports" icon in the bottom navigation bar
+Step 2: View Daily Reports
+- Cards display all detections for each day
+- Shows total scans performed
+- Summary of fake vs authentic detections
+Step 3: Download Daily Report
+- Tap on a specific day's card
+- Click "Download PDF"
+- Complete report saves to your device
+Step 4: Share Reports
+- Tap the share icon
+- Choose sharing method (WhatsApp, email, etc.)
+- Report is shared as PDF
+Step 5: Delete Reports
+- Long press on a report card
+- Tap delete icon
+- Confirm deletion
+================================
+10. PROFILE SETTINGS
+================================
+Accessing Profile:
+Step 1: Open Profile
+- Tap the profile icon in the top-right corner
+- Profile screen opens
+Available Options:
+1. Edit Profile
+   - Tap "Edit" button
+   - Update your name
+   - Save changes
+2. Privacy & Security
+   - Access privacy settings
+   - Manage security options
+3. Dark/Light Mode
+   - Toggle between themes
+   - Choose your preferred display mode
+4. Notifications
+   - Toggle notifications on/off
+   - Manage notification preferences
+5. Support Section
+   - FAQ: Frequently asked questions
+   - Help Center: Get assistance
+6. Privacy Policy
+   - Read app's privacy policy
+   - Understand data usage
+7. Logout
+   - Tap "Logout" button
+   - Confirmation dialog appears
+   - Choose "Cancel" to stay logged in
+   - Choose "Logout" to sign out
+   - Redirected to login page
+================================
+11. TROUBLESHOOTING
+================================
+Common Issues and Solutions:
+Issue: App won't install
+Solution:
+- Ensure you've enabled "Unknown Sources"
+- Check if you have enough storage space
+- Try redownloading the APK
+Issue: Can't create account
+Solution:
+- Check your internet connection
+- Verify email format is correct
+- Ensure password meets requirements
+Issue: Analysis taking too long
+Solution:
+- Check your internet connection
+- Try with a smaller file
+- Restart the app and try again
+Issue: Can't login
+Solution:
+- Verify email and password are correct
+- Use "Forgot Password" to reset
+- Check internet connection
+Issue: Reports not downloading
+Solution:
+- Check storage permissions
+- Ensure sufficient storage space
+- Check download folder
+================================
+12. FAQ
+================================
+Q: Is my data secure?
+A: Yes, DeepShield uses Firebase authentication to ensure your data is encrypted and secure.
+Q: How accurate is the detection?
+A: The app uses advanced AI models with high accuracy rates. Results include confidence scores for transparency.
+Q: Can I use the app offline?
+A: You need internet connection for authentication and analysis. Viewing saved history can be done offline.
+Q: What file formats are supported?
+A: Common formats including JPG, PNG for photos and MP4, AVI for videos.
+Q: How large can the files be?
+A: Recommended file size is under 50MB for optimal performance.
+Q: Can I analyze multiple files at once?
+A: Currently, the app analyzes one file at a time for accurate results.
+Q: How long are reports saved?
+A: Reports and history are saved indefinitely until you delete them.
+================================
+CONTACT & SUPPORT
+================================
+For additional support or feedback:
+- Use the in-app Help Center
+- Check the FAQ section
+- Provide feedback through the app
+Thank you for using DeepShield!
+================================
+© 2024 DeepShield. All rights reserved.
+================================`;
+            const blob = new Blob([manualContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+           
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'DeepShield_User_Manual.txt';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+           
+            alert('User manual downloaded! Please check your downloads folder.');
+        }
+    </script>
+</body>
+</html>
