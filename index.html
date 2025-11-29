@@ -182,7 +182,7 @@
 <body>
     <div class="container">
         <div class="logo">
-            <div class="logo-icon">Shield</div>
+            <div class="logo-icon">🛡️</div>
             <h1>DeepShield</h1>
             <p class="tagline">Deepfakes Detector</p>
         </div>
@@ -211,16 +211,16 @@
 
     <script>
         function downloadAPK() {
-            const apkUrl = 'deepshield.apk';
+            // Updated to your GitHub release link
+            const apkUrl = 'https://github.com/arsal122236rj-star/deepshiled/releases/download/v1.0.0/deepshield.apk';
            
-            const link = document.createElement('a');
-            link.href = apkUrl;
-            link.download = 'DeepShield.apk';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            // Direct download
+            window.location.href = apkUrl;
            
-            alert('Download started! Please check your downloads folder.');
+            // Show confirmation after a short delay
+            setTimeout(() => {
+                alert('Download started! Please check your downloads folder.');
+            }, 1000);
         }
 
         function downloadManual() {
